@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Almanac</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ee;color:#202120;margin:0;padding:0 32px;font:16px Arial,sans-serif;overflow:hidden}
+header,footer,div{display:flex;align-items:center;justify-content:space-between}
+header{height:68px;border-bottom:1px solid #dcd9ce}strong{font:700 26px Georgia,serif;letter-spacing:-1px}header span,footer{font-size:14px;color:#53544f}
+article{height:406px;display:grid;grid-template-columns:48% 1fr;align-items:center;gap:44px}
+svg{width:100%;height:348px;border-radius:9px}h1{font:normal 54px/1.02 Georgia,serif;letter-spacing:-2px;margin:16px 0}
+small{font:bold 12px monospace;letter-spacing:1.5px;color:#9d4929}p{font:18px/1.42 Georgia,serif;color:#605a54;margin:0 0 24px;max-width:330px}
+button{cursor:pointer;background:#262523;color:#fffef8;display:flex;gap:10px;align-items:center;border:0;border-radius:27px;font:600 16px Arial,sans-serif;padding:14px 23px}
+button::before{content:'+';font-weight:400;font-size:19px;line-height:14px}button[aria-pressed=true]{background:#d8e0ce;color:#23402b}button[aria-pressed=true]::before{content:'✓'}
+footer{height:66px;border-top:1px solid #dcd9ce}footer b{color:#1a1918}i{display:inline-block;height:7px;width:7px;border-radius:100%;background:#b75531;margin:0 9px 1px 0}
+</style>
+<header><strong>Almanac</strong><span id="count">Reading list · 0</span></header>
+<article><svg viewBox="0 0 430 348" role="img" aria-label="A setting sun over a mountain pass" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#952d20"/><stop stop-color="#ed6036" offset=".42"/><stop stop-color="#fca964" offset=".78"/><stop stop-color="#f9d394" offset="1"/></linearGradient>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#ffb972" stop-opacity="0"/><stop stop-color="#ffb972"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="430" height="348" fill="url(#sky)"/><circle cx="265" cy="144" r="84" fill="#ffdf90"/>
+<g id="hills"></g>
+<path d="m64 85 q7 -4 14 1 5 -7 13 -6 -7 1 -12 9 -10 -4 -15 -4M111 67 q4 -3 8 -1 3 -4 9 -3 -5 1 -8 6Z" fill="#371810"/>
+<rect width="430" height="348" opacity=".2" filter="url(#grain)" style="mix-blend-mode:soft-light"/></svg>
+<section><small>FIELD NOTES &nbsp;/&nbsp; 07</small><h1>Beyond the<br>last ridge</h1><p>The evening light holds for a few minutes longer on the other side.</p><button type="button" aria-pressed="false">Save article</button></section></article>
+<footer><span><i></i><b>Highland journal</b></span><span>Essay &nbsp; / &nbsp; 6 min read</span></footer>
+<script>
+let seed=5; const rand=()=>((seed=seed*16807%2147483647)/2147483647-.5);
+const colors=['#dc6b3e','#b54932','#94312d','#6a2526','#411924','#271826','#151625'];
+for(let i=0;i<7;i++){let s='M0 348',drift=0;for(let x=0;x<=432;x+=2){drift=.83*drift+rand()*4; const y=156+i*29+30*Math.sin(x/85+i*2.4)+11*Math.cos(x/36+1.7*i)+drift+4*Math.sin(x/13+i*7);s+='L'+x+' '+y.toFixed(1)}document.querySelector('#hills').insertAdjacentHTML('beforeend','<path d="'+s+'L432 348Z" fill="'+colors[i]+'"/>')}
+const persist=false;
+let saved=persist&&localStorage.getItem('almanac-saved')==='1';
+const btn=document.querySelector('button');
+function refresh(){btn.setAttribute('aria-pressed',String(saved));btn.textContent=saved?'Saved to list':'Save article';btn.setAttribute('aria-label',btn.textContent);document.querySelector('#count').textContent='Reading list · '+(saved?1:0)}
+btn.onclick=()=>{saved=!saved;if(persist)localStorage.setItem('almanac-saved',saved?'1':'0');refresh()};refresh()
+</script></html>

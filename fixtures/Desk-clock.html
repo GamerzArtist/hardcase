@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Desk clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#151f37;font:16px sans-serif}
+main{width:820px;margin:42px auto;display:grid;grid-template-columns:400px auto;gap:42px;align-items:center}
+div{border-radius:100%;width:399px;height:399px;display:grid;place-items:center;background:#e2e6f2;
+box-shadow:0 0 0 1px #d0d5e4,inset 0 0 0 10px #f4f5fa}
+svg{width:94%}p{text-transform:uppercase;font:600 14px sans-serif;letter-spacing:2px;color:#596989}h1{font:500 43px/1.05 sans-serif;letter-spacing:-1.85px;margin:20px 0}h2{font:400 17px/1.5 sans-serif;color:#4d5875;margin:0 0 35px}
+button{margin:0 5px 0 0;border:none;border-radius:12px;background:#e1e6f0;padding:16px 20px;font:600 15px sans-serif;color:#152346}button+button{color:white;background:#2849cf}
+output{font:600 15px sans-serif;color:#214ac9;display:block;margin-top:18px;height:27px}
+</style><main>
+<div><svg aria-hidden="true" viewBox="-155 -155 310 310">
+<circle r="140" fill="none" stroke="#7988aa" stroke-dasharray="1.8 12.86" stroke-width="9"/>
+<circle r="135" fill="none" stroke="#162453" stroke-dasharray="3.1 67.59" stroke-width="21"/>
+<path d="M-74 -47L0 0L98 -63" stroke="#15234b" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+<path d="M-9 -12L57 96" stroke="#2849cf" stroke-width="3"/><circle r="8" fill="#2849cf"/>
+</svg></div>
+<section><p>Desk clock</p><h1>Time display</h1><h2>Choose how you want hours to look.</h2>
+<button id="standard">12 hours</button><button id="military">24 hours</button>
+<output id="result"></output></section></main>
+<script>
+const label=document.querySelector("output");label.textContent=localStorage.getItem("mode")||"";
+document.querySelector("#military").onclick=()=>{label.textContent="24-hour format enabled";localStorage.setItem("mode",label.textContent)};
+document.querySelector("#standard").onclick=()=>{label.textContent="12-hour format enabled";localStorage.setItem("mode",label.textContent)};
+</script></html>

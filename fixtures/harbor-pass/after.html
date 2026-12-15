@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Pass</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0; color:#f4f6ff;background:#101a38;font-family:system-ui,sans-serif}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 6vw 8vh;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1{font-size:clamp(34px,6.8vw,72px);line-height:1.08;font-weight:540;letter-spacing:-.055em;margin:6px 0}
+p{margin:0;font-size:clamp(14px,2.2vw,20px);font-weight:500;color:#b9ccff}
+small{font-size:14px;font-weight:650;letter-spacing:.18em}
+footer{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+strong{font-weight:550;font-size:32px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+button{font:600 21px/1.25 system-ui,sans-serif;border:0;border-radius:48px;padding:18px 32px;min-width:260px;cursor:pointer;background:#ffe3b3;color:#1f232f;box-shadow:0 3px 15px #050e2844}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+#trail{stroke:#8597c8;stroke-width:2;stroke-dasharray:4 12}
+.on #trail{stroke:#ffd297;stroke-width:5;stroke-dasharray:none}
+.on #marker{transform:translateX(494px)}
+.on button{background:#d7f4ff;color:#15254a;cursor:default}
+.on button:before{content:"";display:inline-block;vertical-align:4px;width:16px;height:8px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg);margin-right:14px}
+@media(max-width:560px){footer{display:grid}button{width:100%}svg{width:126%;left:-10%}}
+</style>
+<main>
+<svg viewBox="0 0 960 540" aria-hidden="true" preserveAspectRatio="none">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101936"/><stop offset=".52" stop-color="#53649b"/><stop offset=".55" stop-color="#f79883"/><stop offset=".57" stop-color="#415592"/><stop offset=".91" stop-color="#101a38"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#sky)"/>
+<circle cx="755" cy="141" r="66" fill="#ffdfaa"/>
+<path fill="#7e7da1" d="M0 242L173 211 224 233 271 225 322 251 373 239 465 279 504 274 523 268 662 203 698 214 821 134 866 164 960 116V300H0Z"/>
+<path fill="#344678" d="M0 241L140 255 250 252 387 293H515L654 251 700 242 765 244 874 198 912 209 960 194V300H0Z"/>
+<path fill="#142347" d="M0 235L213 296 268 298 289 307H0ZM960 236L799 277 696 301 669 312H960Z"/>
+<g fill="#f8d1a7"><path d="M686 316L860 316 737 319ZM716 323L808 324 745 326ZM740 336L786 337 760 339Z"/><circle cx="780" cy="266" r="3"/><circle cx="806" cy="259" r="2"/><circle cx="817" cy="258" r="2"/><circle cx="145" cy="264" r="2"/><circle cx="161" cy="267" r="3"/></g>
+<path id="trail" d="M233 360H727" stroke-linecap="round"/>
+<circle fill="#d8e2ff" cx="233" cy="360" r="6"/><circle fill="#d8e2ff" cx="727" cy="360" r="6"/><g id="marker"><circle cx="233" cy="360" r="14" fill="#ffad72" stroke="#fff3d4" stroke-width="4"/></g>
+<g transform="translate(395,233)"><path d="M40 18H111L114 34H39Z" fill="#eff4ff"/><path d="M14 34H145L153 60H18Z" fill="#ffede2"/><path fill="#112344" d="M0 55H123L171 49 151 71H18ZM66 17V0H71V17Z"/><path d="M19 44H139M45 26H106" stroke="#213457" stroke-width="6" stroke-dasharray="10 5"/><path d="M22 65H152" stroke="#fd9263" stroke-width="3"/></g>
+</svg>
+<header><small>HARBOR PASS</small><h1>Choose a crossing</h1><p>East Bay to Lyra</p></header>
+<footer><div><strong>21:40</strong><p>Pier 4 · 27 min</p></div><button type="button">Choose sailing</button></footer>
+</main>
+<script>
+const ticketKey='tide-trips:chosen';
+const button=document.querySelector('button');
+const title=document.querySelector('h1');
+const note=document.querySelector('header p');
+const showTicket=()=>{
+    title.textContent='Your offline pass';
+    note.textContent='East Bay to Lyra';
+    button.textContent='Pass stored';
+    button.disabled=true;
+    document.body.classList.add('on');
+};
+if(localStorage.getItem(ticketKey))showTicket();
+else {
+    button.onclick=()=>{
+        title.textContent='One passenger';
+        note.textContent='Upper deck · Window';
+        button.textContent='Reserve seat 4A';
+        button.onclick=()=>{
+            title.textContent='Seat 4A reserved';
+            note.textContent='Keep a copy for the crossing';
+            button.textContent='Save offline pass';
+            button.onclick=()=>{
+                localStorage.setItem(ticketKey,'4A');
+                showTicket();
+            };
+        };
+    };
+}
+</script>
+</html>

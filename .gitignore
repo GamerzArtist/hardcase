@@ -1,0 +1,18 @@
+# Build and private runtime state
+/target/
+/Hardcase
+/.tools/
+/.venv/
+/local-history/
+/scratch/
+/proof/
+/ui-check/
+*.tgz
+*.mp4
+*.png
+*.py[cod]
+__pycache__/
+receipt.json
+sha256
+.env
+.env.*
